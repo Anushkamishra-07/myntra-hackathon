@@ -25,17 +25,17 @@ type SavedOutfit = {
 const products = productsData as Product[];
 
 export default function OutfitBuilder() {
-  const [top, setTop] = useState("");
-  const [bottom, setBottom] = useState("");
-  const [third, setThird] = useState("");
+  const [selectedTops, setSelectedTops] = useState<number[]>([]);
+  const [selectedBottoms, setSelectedBottoms] = useState<number[]>([]);
+  const [footwear, setFootwear] = useState("");
+  const [selectedAccessories, setSelectedAccessories] = useState<number[]>([]);
   const [savedOutfits, setSavedOutfits] = useState<SavedOutfit[]>([]);
   const [message, setMessage] = useState("");
 
   const tops = products.filter(p => p.category === "Top");
   const bottoms = products.filter(p => p.category === "Bottom");
-  const extras = products.filter(
-    p => p.category === "Footwear" || p.category === "Accessory"
-  );
+  const footwearProducts = products.filter(p => p.category === "Footwear");
+  const accessories = products.filter(p => p.category === "Accessory");
 
   useEffect(() => {
     const stored = localStorage.getItem("savedOutfits");
@@ -53,39 +53,73 @@ export default function OutfitBuilder() {
 
     if (sharedItems) {
       const ids = sharedItems.split(",").map(Number);
-      const selectedTop = tops.find(p => ids.includes(p.id));
-      const selectedBottom = bottoms.find(p => ids.includes(p.id));
-      const selectedExtra = extras.find(p => ids.includes(p.id));
 
-      if (selectedTop) setTop(String(selectedTop.id));
-      if (selectedBottom) setBottom(String(selectedBottom.id));
-      if (selectedExtra) setThird(String(selectedExtra.id));
+      setSelectedTops(tops.filter(p => ids.includes(p.id)).map(p => p.id));
+      setSelectedBottoms(bottoms.filter(p => ids.includes(p.id)).map(p => p.id));
+
+      const sharedFootwear = footwearProducts.find(p => ids.includes(p.id));
+      if (sharedFootwear) setFootwear(String(sharedFootwear.id));
+
+      setSelectedAccessories(
+        accessories.filter(p => ids.includes(p.id)).map(p => p.id)
+      );
     }
   }, []);
 
-  const selectedProducts = [
-    products.find(p => p.id === Number(top)),
-    products.find(p => p.id === Number(bottom)),
-    products.find(p => p.id === Number(third)),
-  ].filter((p): p is Product => Boolean(p));
+  const selectedProducts = products.filter(p =>
+    [
+      ...selectedTops,
+      ...selectedBottoms,
+      ...(footwear ? [Number(footwear)] : []),
+      ...selectedAccessories,
+    ].includes(p.id)
+  );
 
   const totalPrice = selectedProducts.reduce(
     (total, product) => total + product.price,
     0
   );
 
-  const ready = Boolean(top && bottom && third);
+  const ready =
+    selectedTops.length > 0 &&
+    selectedBottoms.length > 0 &&
+    Boolean(footwear);
+
+  function toggleItem(
+    id: number,
+    selected: number[],
+    setSelected: (value: number[]) => void
+  ) {
+    setSelected(
+      selected.includes(id)
+        ? selected.filter(item => item !== id)
+        : [...selected, id]
+    );
+    setMessage("");
+  }
+
+  function removeItem(id: number) {
+    setSelectedTops(prev => prev.filter(item => item !== id));
+    setSelectedBottoms(prev => prev.filter(item => item !== id));
+    setSelectedAccessories(prev => prev.filter(item => item !== id));
+
+    if (Number(footwear) === id) setFootwear("");
+
+    setMessage("");
+  }
 
   function saveOutfit() {
     if (!ready) {
-      setMessage("Please select all three outfit items!");
+      setMessage("Please select at least one top, one bottom and footwear!");
       return;
     }
+
+    const itemIds = selectedProducts.map(p => p.id);
 
     const outfit: SavedOutfit = {
       id: Date.now().toString(),
       name: selectedProducts.map(p => p.name).join(" + "),
-      itemIds: [Number(top), Number(bottom), Number(third)],
+      itemIds,
       totalPrice,
       createdAt: new Date().toISOString(),
     };
@@ -99,11 +133,11 @@ export default function OutfitBuilder() {
 
   async function copyShareLink() {
     if (!ready) {
-      setMessage("Select all three items first!");
+      setMessage("Select at least one top, one bottom and footwear first!");
       return;
     }
 
-    const ids = [top, bottom, third].join(",");
+    const ids = selectedProducts.map(p => p.id).join(",");
     const link = `${window.location.origin}/outfit-builder?items=${ids}`;
 
     try {
@@ -126,43 +160,64 @@ export default function OutfitBuilder() {
             Create Your Own Look
           </h1>
           <p className="mt-3 text-gray-600">
-            Mix, match and create an outfit that matches your style.
+            Mix, match, layer and create an outfit that matches your style.
           </p>
         </header>
 
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2">
 
           <div className="rounded-2xl bg-white p-5 shadow-sm">
-            <h2 className="mb-3 text-lg font-bold">1. Choose a Top</h2>
-            <select
-              value={top}
-              onChange={e => {
-                setTop(e.target.value);
-                setMessage("");
-              }}
-              className="w-full rounded-lg border p-3"
-            >
-              <option value="">Select a Top</option>
+            <h2 className="mb-3 text-lg font-bold">1. Choose Tops</h2>
+            <p className="mb-3 text-sm text-gray-500">Select multiple tops for layering.</p>
+
+            <div className="space-y-2">
               {tops.map(p => (
-                <option key={p.id} value={p.id}>
-                  {p.name} - ₹{p.price}
-                </option>
+                <label key={p.id} className="flex cursor-pointer items-center justify-between rounded-lg border p-3 hover:bg-pink-50">
+                  <span>{p.name} - ₹{p.price}</span>
+                  <input
+                    type="checkbox"
+                    checked={selectedTops.includes(p.id)}
+                    onChange={() => toggleItem(p.id, selectedTops, setSelectedTops)}
+                    className="h-4 w-4 accent-pink-600"
+                  />
+                </label>
               ))}
-            </select>
+            </div>
           </div>
 
           <div className="rounded-2xl bg-white p-5 shadow-sm">
-            <h2 className="mb-3 text-lg font-bold">2. Choose a Bottom</h2>
-            <select
-              value={bottom}
-              onChange={e => {
-                setBottom(e.target.value);
-                setMessage("");
-              }}
-              className="w-full rounded-lg border p-3"
-            >
-              <option value="">Select a Bottom</option>
+            <h2 className="mb-3 text-lg font-bold">2. Choose Bottoms</h2>
+            <p className="mb-3 text-sm text-gray-500">Select multiple bottoms if needed.</p>
+
+            <div className="space-y-2">
               {bottoms.map(p => (
+                <label key={p.id} className="flex cursor-pointer items-center justify-between rounded-lg border p-3 hover:bg-pink-50">
+                  <span>{p.name} - ₹{p.price}</span>
+                  <input
+                    type="checkbox"
+                    checked={selectedBottoms.includes(p.id)}
+                    onChange={() => toggleItem(p.id, selectedBottoms, setSelectedBottoms)}
+                    className="h-4 w-4 accent-pink-600"
+                  />
+                </label>
+              ))}
+            </div>
+          </div>
+
+          <div className="rounded-2xl bg-white p-5 shadow-sm">
+            <h2 className="mb-3 text-lg font-bold">3. Choose Footwear</h2>
+            <p className="mb-3 text-sm text-gray-500">Select only one pair.</p>
+
+            <select
+              value={footwear}
+              onChange={e => {
+                setFootwear(e.target.value);
+                setMessage("");
+              }}
+              className="w-full rounded-lg border p-3"
+            >
+              <option value="">Select Footwear</option>
+              {footwearProducts.map(p => (
                 <option key={p.id} value={p.id}>
                   {p.name} - ₹{p.price}
                 </option>
@@ -171,25 +226,24 @@ export default function OutfitBuilder() {
           </div>
 
           <div className="rounded-2xl bg-white p-5 shadow-sm">
-            <h2 className="mb-3 text-lg font-bold">
-              3. Choose Footwear / Accessory
-            </h2>
-            <select
-              value={third}
-              onChange={e => {
-                setThird(e.target.value);
-                setMessage("");
-              }}
-              className="w-full rounded-lg border p-3"
-            >
-              <option value="">Select Footwear / Accessory</option>
-              {extras.map(p => (
-                <option key={p.id} value={p.id}>
-                  {p.name} - ₹{p.price}
-                </option>
+            <h2 className="mb-3 text-lg font-bold">4. Choose Accessories</h2>
+            <p className="mb-3 text-sm text-gray-500">Select as many as you like.</p>
+
+            <div className="space-y-2">
+              {accessories.map(p => (
+                <label key={p.id} className="flex cursor-pointer items-center justify-between rounded-lg border p-3 hover:bg-pink-50">
+                  <span>{p.name} - ₹{p.price}</span>
+                  <input
+                    type="checkbox"
+                    checked={selectedAccessories.includes(p.id)}
+                    onChange={() => toggleItem(p.id, selectedAccessories, setSelectedAccessories)}
+                    className="h-4 w-4 accent-pink-600"
+                  />
+                </label>
               ))}
-            </select>
+            </div>
           </div>
+
         </div>
 
         <section className="mt-10 rounded-2xl bg-white p-6 shadow-sm">
@@ -200,7 +254,7 @@ export default function OutfitBuilder() {
               Select your products to see your outfit here.
             </p>
           ) : (
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {selectedProducts.map(p => (
                 <div key={p.id} className="overflow-hidden rounded-xl border">
                   <img
@@ -211,6 +265,12 @@ export default function OutfitBuilder() {
                   <div className="p-3">
                     <h3 className="font-semibold">{p.name}</h3>
                     <p className="mt-1 text-pink-600">₹{p.price}</p>
+                    <button
+                      onClick={() => removeItem(p.id)}
+                      className="mt-3 text-sm font-semibold text-red-600 hover:underline"
+                    >
+                      Remove item
+                    </button>
                   </div>
                 </div>
               ))}
@@ -280,3 +340,4 @@ export default function OutfitBuilder() {
     </main>
   );
 }
+
