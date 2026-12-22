@@ -1,32 +1,459 @@
 [
-  { "id": 1, "name": "White Cotton Shirt", "category": "Top", "occasion": "Office", "price": 899, "sizes": ["S","M","L","XL"], "image": "/images/white-cotton-shirt.jpeg" },
-  { "id": 2, "name": "Printed Kurta", "category": "Top", "occasion": "Ethnic", "price": 1299, "sizes": ["M","L","XL"], "image": "/images/kurta.jpeg" },
-  { "id": 3, "name": "Graphic T-Shirt", "category": "Top", "occasion": "Casual", "price": 599, "sizes": ["S","M","L"], "image": "/images/t-shirt.jpeg" },
-  { "id": 4, "name": "Slim Fit Jeans", "category": "Bottom", "occasion": "Casual", "price": 1499, "sizes": ["S","M","L","XL"], "image": "/images/jeans.jpeg" },
-  { "id": 5, "name": "Formal Trousers", "category": "Bottom", "occasion": "Office", "price": 1199, "sizes": ["M","L","XL"], "image": "/images/trouser.jpeg" },
-  { "id": 6, "name": "Party Sequin Skirt", "category": "Bottom", "occasion": "Party", "price": 1799, "sizes": ["S","M"], "image": "/images/pencil-skirt.jpeg" },
-  { "id": 7, "name": "White Sneakers", "category": "Footwear", "occasion": "Casual", "price": 2199, "sizes": ["6","7","8","9"], "image": "/images/white-shoes.jpeg" },
-  { "id": 8, "name": "Gold Jhumkas", "category": "Accessory", "occasion": "Ethnic", "price": 499, "sizes": ["Free"], "image": "/images/jhumka.jpeg" },
-  { "id": 9, "name": "Black Party Top", "category": "Top", "occasion": "Party", "price": 999, "sizes": ["S","M","L"], "image": "/images/black-party-top.png" },
-  { "id": 10, "name": "Blue Office Blouse", "category": "Top", "occasion": "Office", "price": 1099, "sizes": ["S","M","L","XL"], "image": "/images/office-blouse.png" },
-  { "id": 11, "name": "Striped Polo", "category": "Top", "occasion": "Casual", "price": 799, "sizes": ["M","L","XL"], "image": "/images/polo-t-shirt.png" },
-  { "id": 12, "name": "Silk Festive Kurta", "category": "Top", "occasion": "Ethnic", "price": 2499, "sizes": ["S","M","L","XL"], "image": "/images/emroiderd-kurta.png" },
-  { "id": 13, "name": "Palazzo Pants", "category": "Bottom", "occasion": "Ethnic", "price": 899, "sizes": ["S","M","L","XL"], "image": "/images/plazzo.png" },
-  { "id": 14, "name": "Cargo Pants", "category": "Bottom", "occasion": "Casual", "price": 1399, "sizes": ["M","L","XL"], "image": "/images/cargo-pants.png" },
-  { "id": 15, "name": "Pencil Skirt", "category": "Bottom", "occasion": "Office", "price": 999, "sizes": ["S","M","L"], "image": "/images/pencil-skirt.png" },
-  { "id": 16, "name": "Black Party Pants", "category": "Bottom", "occasion": "Party", "price": 1599, "sizes": ["S","M","L"], "image": "/images/party-pants.png" },
-  { "id": 17, "name": "Block Heels", "category": "Footwear", "occasion": "Party", "price": 1899, "sizes": ["6","7","8"], "image": "/images/block-heel.png" },
-  { "id": 18, "name": "Formal Loafers", "category": "Footwear", "occasion": "Office", "price": 2499, "sizes": ["7","8","9"], "image": "/images/loafers.png" },
-  { "id": 19, "name": "Embroidered Juttis", "category": "Footwear", "occasion": "Ethnic", "price": 1099, "sizes": ["6","7","8","9"], "image": "/images/juttii.png" },
-  { "id": 20, "name": "Casual Sandals", "category": "Footwear", "occasion": "Casual", "price": 799, "sizes": ["6","7","8","9"], "image": "/images/casual-sandals.png" },
-  { "id": 21, "name": "Leather Belt", "category": "Accessory", "occasion": "Office", "price": 599, "sizes": ["Free"], "image": "/images/belt.png" },
-  { "id": 22, "name": "Canvas Tote Bag", "category": "Accessory", "occasion": "Casual", "price": 699, "sizes": ["Free"], "image": "/images/tote-bag.png" },
-  { "id": 23, "name": "Sparkle Clutch", "category": "Accessory", "occasion": "Party", "price": 1299, "sizes": ["Free"], "image": "/images/clutch.png" },
-  { "id": 24, "name": "Bangle Set", "category": "Accessory", "occasion": "Ethnic", "price": 399, "sizes": ["Free"], "image": "/images/bangles.png" },
-  { "id": 25, "name": "Denim Jacket", "category": "Top", "occasion": "Casual", "price": 1999, "sizes": ["S","M","L","XL"], "image": "/images/denim-jacket.png" },
-  { "id": 26, "name": "Office Blazer", "category": "Top", "occasion": "Office", "price": 2799, "sizes": ["M","L","XL"], "image": "/images/office-blazer.png" },
-  { "id": 27, "name": "Satin Party Shirt", "category": "Top", "occasion": "Party", "price": 1399, "sizes": ["S","M","L"], "image": "/images/satin-shirt.png" },
-  { "id": 28, "name": "Cotton Dhoti Pants", "category": "Bottom", "occasion": "Ethnic", "price": 1099, "sizes": ["M","L","XL"], "image": "/images/cotton-dhoti-pant.png" },
-  { "id": 29, "name": "Denim Shorts", "category": "Bottom", "occasion": "Casual", "price": 799, "sizes": ["S","M","L"], "image": "/images/denim-shorts.png" },
-  { "id": 30, "name": "Classic Watch", "category": "Accessory", "occasion": "Office", "price": 2999, "sizes": ["Free"], "image": "/images/watch.png" }
+  {
+    "id": 1,
+    "name": "White Cotton Shirt",
+    "category": "Top",
+    "occasion": "Office",
+    "price": 899,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL"
+    ],
+    "image": "/images/white-cotton-shirt.jpeg"
+  },
+  {
+    "id": 2,
+    "name": "Printed Kurta",
+    "category": "Top",
+    "occasion": "Ethnic",
+    "price": 1299,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL"
+    ],
+    "image": "/images/kurta.jpeg"
+  },
+  {
+    "id": 3,
+    "name": "Graphic T-Shirt",
+    "category": "Top",
+    "occasion": "Casual",
+    "price": 599,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL"
+    ],
+    "image": "/images/t-shirt.jpeg"
+  },
+  {
+    "id": 4,
+    "name": "Slim Fit Jeans",
+    "category": "Bottom",
+    "occasion": "Casual",
+    "price": 1499,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL"
+    ],
+    "image": "/images/jeans.jpeg"
+  },
+  {
+    "id": 5,
+    "name": "Formal Trousers",
+    "category": "Bottom",
+    "occasion": "Office",
+    "price": 1199,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL"
+    ],
+    "image": "/images/trouser.jpeg"
+  },
+  {
+    "id": 6,
+    "name": "Party Sequin Skirt",
+    "category": "Bottom",
+    "occasion": "Party",
+    "price": 1799,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL"
+    ],
+    "image": "/images/pencil-skirt.jpeg"
+  },
+  {
+    "id": 7,
+    "name": "White Sneakers",
+    "category": "Footwear",
+    "occasion": "Casual",
+    "price": 2199,
+    "sizes": [
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "image": "/images/white-shoes.jpeg"
+  },
+  {
+    "id": 8,
+    "name": "Gold Jhumkas",
+    "category": "Accessory",
+    "occasion": "Ethnic",
+    "price": 499,
+    "sizes": [
+      "Free"
+    ],
+    "image": "/images/jhumka.jpeg"
+  },
+  {
+    "id": 9,
+    "name": "Black Party Top",
+    "category": "Top",
+    "occasion": "Party",
+    "price": 999,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL"
+    ],
+    "image": "/images/black-party-top.png"
+  },
+  {
+    "id": 10,
+    "name": "Blue Office Blouse",
+    "category": "Top",
+    "occasion": "Office",
+    "price": 1099,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL"
+    ],
+    "image": "/images/office-blouse.png"
+  },
+  {
+    "id": 11,
+    "name": "Striped Polo",
+    "category": "Top",
+    "occasion": "Casual",
+    "price": 799,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL"
+    ],
+    "image": "/images/polo-t-shirt.png"
+  },
+  {
+    "id": 12,
+    "name": "Silk Festive Kurta",
+    "category": "Top",
+    "occasion": "Ethnic",
+    "price": 2499,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL"
+    ],
+    "image": "/images/emroiderd-kurta.png"
+  },
+  {
+    "id": 13,
+    "name": "Palazzo Pants",
+    "category": "Bottom",
+    "occasion": "Ethnic",
+    "price": 899,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL"
+    ],
+    "image": "/images/plazzo.png"
+  },
+  {
+    "id": 14,
+    "name": "Cargo Pants",
+    "category": "Bottom",
+    "occasion": "Casual",
+    "price": 1399,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL"
+    ],
+    "image": "/images/cargo-pants.png"
+  },
+  {
+    "id": 15,
+    "name": "Pencil Skirt",
+    "category": "Bottom",
+    "occasion": "Office",
+    "price": 999,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL"
+    ],
+    "image": "/images/pencil-skirt.png"
+  },
+  {
+    "id": 16,
+    "name": "Black Party Pants",
+    "category": "Bottom",
+    "occasion": "Party",
+    "price": 1599,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL"
+    ],
+    "image": "/images/party-pants.png"
+  },
+  {
+    "id": 17,
+    "name": "Block Heels",
+    "category": "Footwear",
+    "occasion": "Party",
+    "price": 1899,
+    "sizes": [
+      "6",
+      "7",
+      "8"
+    ],
+    "image": "/images/block-heel.png"
+  },
+  {
+    "id": 18,
+    "name": "Formal Loafers",
+    "category": "Footwear",
+    "occasion": "Office",
+    "price": 2499,
+    "sizes": [
+      "7",
+      "8",
+      "9"
+    ],
+    "image": "/images/loafers.png"
+  },
+  {
+    "id": 19,
+    "name": "Embroidered Juttis",
+    "category": "Footwear",
+    "occasion": "Ethnic",
+    "price": 1099,
+    "sizes": [
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "image": "/images/juttii.png"
+  },
+  {
+    "id": 20,
+    "name": "Casual Sandals",
+    "category": "Footwear",
+    "occasion": "Casual",
+    "price": 799,
+    "sizes": [
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "image": "/images/casual-sandals.png"
+  },
+  {
+    "id": 21,
+    "name": "Leather Belt",
+    "category": "Accessory",
+    "occasion": "Office",
+    "price": 599,
+    "sizes": [
+      "Free"
+    ],
+    "image": "/images/belt.png"
+  },
+  {
+    "id": 22,
+    "name": "Canvas Tote Bag",
+    "category": "Accessory",
+    "occasion": "Casual",
+    "price": 699,
+    "sizes": [
+      "Free"
+    ],
+    "image": "/images/tote-bag.png"
+  },
+  {
+    "id": 23,
+    "name": "Sparkle Clutch",
+    "category": "Accessory",
+    "occasion": "Party",
+    "price": 1299,
+    "sizes": [
+      "Free"
+    ],
+    "image": "/images/clutch.png"
+  },
+  {
+    "id": 24,
+    "name": "Bangle Set",
+    "category": "Accessory",
+    "occasion": "Ethnic",
+    "price": 399,
+    "sizes": [
+      "Free"
+    ],
+    "image": "/images/bangles.png"
+  },
+  {
+    "id": 25,
+    "name": "Denim Jacket",
+    "category": "Top",
+    "occasion": "Casual",
+    "price": 1999,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL"
+    ],
+    "image": "/images/denim-jacket.png"
+  },
+  {
+    "id": 26,
+    "name": "Office Blazer",
+    "category": "Top",
+    "occasion": "Office",
+    "price": 2799,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL"
+    ],
+    "image": "/images/office-blazer.png"
+  },
+  {
+    "id": 27,
+    "name": "Satin Party Shirt",
+    "category": "Top",
+    "occasion": "Party",
+    "price": 1399,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL"
+    ],
+    "image": "/images/satin-shirt.png"
+  },
+  {
+    "id": 28,
+    "name": "Cotton Dhoti Pants",
+    "category": "Bottom",
+    "occasion": "Ethnic",
+    "price": 1099,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL"
+    ],
+    "image": "/images/cotton-dhoti-pant.png"
+  },
+  {
+    "id": 29,
+    "name": "Denim Shorts",
+    "category": "Bottom",
+    "occasion": "Casual",
+    "price": 799,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL"
+    ],
+    "image": "/images/denim-shorts.png"
+  },
+  {
+    "id": 30,
+    "name": "Classic Watch",
+    "category": "Accessory",
+    "occasion": "Office",
+    "price": 2999,
+    "sizes": [
+      "Free"
+    ],
+    "image": "/images/watch.png"
+  }
 ]

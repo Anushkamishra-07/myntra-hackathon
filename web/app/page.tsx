@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 
 type Product = {
@@ -13,23 +14,42 @@ type Product = {
 };
 
 type CartItem = { productId: number; size: string; quantity: number };
+type SizeProfile = { recommendedSize: string; confidence: number };
 
 const categories = ["Top", "Bottom", "Footwear", "Accessory"];
 const occasions = ["Casual", "Ethnic", "Party", "Office"];
 
 function Menu({ label, options, value, open, onToggle, onChange }: { label: string; options: string[]; value: string; open: boolean; onToggle: () => void; onChange: (v: string) => void }) {
+  const isSize = label === "Size";
+  const active = value !== "All";
+
   return (
     <div className="relative">
-      <button onClick={onToggle} className="rounded-full border border-gray-300 bg-white px-4 py-1 text-sm font-semibold">
-        {value === "All" ? label : value} ▾
+      <button
+        onClick={onToggle}
+        className={`rounded-full border px-5 py-2 text-sm font-semibold ${
+          active || open ? "border-pink-600 bg-pink-50 text-pink-600" : "border-gray-300 bg-white"
+        }`}
+      >
+        {active ? `${label}: ${value}` : label} {open ? "▴" : "▾"}
       </button>
       {open && (
-        <div className="absolute left-0 z-20 mt-1 w-40 rounded-xl border border-gray-300 bg-white py-1 shadow-lg">
+        <div
+          className={`absolute left-0 z-20 mt-2 rounded-2xl border border-pink-100 bg-white p-3 shadow-xl ${
+            isSize ? "grid w-64 grid-cols-4 gap-2" : "w-44 space-y-1"
+          }`}
+        >
           {["All", ...options].map((o) => (
             <button
               key={o}
               onClick={() => onChange(o)}
-              className={`block w-full px-4 py-1 text-left text-sm hover:text-pink-600 ${value === o ? "font-bold text-pink-600" : ""}`}
+              className={`text-sm font-semibold ${
+                isSize ? "h-11 rounded-full border" : "block w-full rounded-lg px-3 py-2 text-left"
+              } ${
+                value === o
+                  ? "border-pink-600 bg-pink-600 text-white"
+                  : "border-gray-300 hover:bg-pink-50 hover:text-pink-600"
+              }`}
             >
               {o}
             </button>
@@ -51,6 +71,7 @@ export default function Home() {
   const [openMenu, setOpenMenu] = useState("");
   const [picked, setPicked] = useState<Record<number, string>>({});
   const [message, setMessage] = useState("");
+  const [profile, setProfile] = useState<SizeProfile | null>(null);
 
   useEffect(() => {
     fetch("/api/products")
@@ -58,6 +79,11 @@ export default function Home() {
       .then((data: Product[]) => setProducts(data))
       .catch(() => setMessage("Could not load products"))
       .finally(() => setLoading(false));
+  }, []);
+
+  useEffect(() => {
+    const saved = localStorage.getItem("userSizeProfile");
+    if (saved) setProfile(JSON.parse(saved));
   }, []);
 
   useEffect(() => {
@@ -86,8 +112,19 @@ export default function Home() {
     setOpenMenu("");
   }
 
+  function isClothing(p: Product) {
+    return p.category === "Top" || p.category === "Bottom";
+  }
+
+  function selectedSize(p: Product) {
+    if (picked[p.id] !== undefined) return picked[p.id];
+    if (p.sizes.length === 1) return p.sizes[0];
+    if (profile && isClothing(p) && p.sizes.includes(profile.recommendedSize)) return profile.recommendedSize;
+    return "";
+  }
+
   function addToCart(p: Product) {
-    const chosen = picked[p.id] || (p.sizes.length === 1 ? p.sizes[0] : "");
+    const chosen = selectedSize(p);
     if (!chosen) {
       setMessage(`Please pick a size for ${p.name}`);
       return;
@@ -122,6 +159,12 @@ export default function Home() {
         <Menu label="Size" options={allSizes} value={size} open={openMenu === "size"} onToggle={() => toggle("size")} onChange={(v) => choose(setSize, v)} />
       </div>
 
+      {!profile && (
+        <Link href="/size-advisor" className="mb-4 block rounded-xl bg-pink-50 p-3 text-sm font-semibold text-pink-600">
+          Not sure about your size? Find it in 10 seconds →
+        </Link>
+      )}
+
       {loading && <p>Loading products...</p>}
       {!loading && filtered.length === 0 && <p>No products match your filters.</p>}
 
@@ -133,11 +176,31 @@ export default function Home() {
               <h2 className="font-semibold">{p.name}</h2>
               <p className="text-sm text-gray-500">{p.category} · {p.occasion}</p>
               <p className="font-bold">₹{p.price}</p>
+              {profile && isClothing(p) && (
+                p.sizes.includes(profile.recommendedSize) ? (
+                  <p className="text-sm font-semibold text-green-700">
+                    Your size: {profile.recommendedSize} · {profile.confidence}% fit
+                  </p>
+                ) : (
+                  <p className="text-sm text-orange-600">Not available in your size ({profile.recommendedSize})</p>
+                )
+              )}
               {p.sizes.length > 1 && (
-                <select className="w-full rounded-full border border-gray-300 bg-white px-4 py-2" value={picked[p.id] || ""} onChange={(e) => setPicked({ ...picked, [p.id]: e.target.value })}>
-                  <option value="">Select size</option>
-                  {p.sizes.map((s) => <option key={s}>{s}</option>)}
-                </select>
+                <div className="flex flex-wrap gap-1">
+                  {p.sizes.map((s) => (
+                    <button
+                      key={s}
+                      onClick={() => setPicked({ ...picked, [p.id]: s })}
+                      className={`h-9 min-w-9 rounded-full border px-2 text-xs font-bold ${
+                        selectedSize(p) === s
+                          ? "border-pink-600 bg-pink-600 text-white"
+                          : "border-gray-300 bg-white hover:border-pink-600 hover:text-pink-600"
+                      }`}
+                    >
+                      {s}
+                    </button>
+                  ))}
+                </div>
               )}
               <button className="w-full rounded-full border border-pink-600 p-2 font-semibold text-pink-600 hover:bg-pink-600 hover:text-white" onClick={() => addToCart(p)}>
                 Add to cart
