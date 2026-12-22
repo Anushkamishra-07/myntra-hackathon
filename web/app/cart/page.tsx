@@ -91,21 +91,35 @@ const updateQuantity = (productId: number, size: string, change: number) => {
       </div>
 
       {cartProducts.length === 0 ? (
-        <div className="rounded-3xl border border-pink-100 bg-pink-50 px-6 py-16 text-center">
-          <p className="text-5xl">♡</p>
-          <h2 className="mt-4 text-2xl font-bold text-gray-800">
-            Your bag is waiting
-          </h2>
-          <p className="mt-2 text-gray-500">
-            Looks like you haven't added anything yet.
-          </p>
-          <a
-            href="/"
-            className="mt-6 inline-block rounded-full bg-pink-600 px-7 py-3 font-semibold text-white hover:bg-pink-700"
-          >
-            Explore Collection
-          </a>
-        </div>
+  <div className="mx-auto max-w-2xl rounded-[2rem] border border-pink-100 bg-gradient-to-b from-pink-50 to-white px-6 py-20 text-center shadow-sm">
+    <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-white text-4xl text-pink-500 shadow-sm">
+      ♡
+    </div>
+
+    <p className="mt-7 text-xs font-bold tracking-[0.25em] text-pink-500">
+      A LITTLE SPACE FOR SOMETHING NEW
+    </p>
+
+    <h2 className="mt-3 text-3xl font-extrabold text-gray-900">
+      Your cart is taking a little break!
+    </h2>
+
+    <p className="mx-auto mt-3 max-w-md leading-7 text-gray-500">
+      Looks like you haven't found your next favourite yet.
+      There's a whole collection waiting to be explored.
+    </p>
+
+    <a
+      href="/"
+      className="mt-8 inline-flex items-center gap-2 rounded-full bg-pink-600 px-8 py-3.5 font-bold text-white shadow-md shadow-pink-200 transition hover:-translate-y-0.5 hover:bg-pink-700"
+    >
+      Explore Collection <span>→</span>
+    </a>
+
+    <p className="mt-6 text-xs tracking-wide text-gray-400">
+      YOUR STYLE. YOUR STORY. YOUR PIXEL & PATTERN.
+    </p>
+  </div>
       ) : (
         <div className="grid gap-8 lg:grid-cols-[1fr_340px]">
           <section className="space-y-4">
