@@ -1,0 +1,10 @@
+[
+  { "id": 1, "name": "White Cotton Shirt", "category": "Top", "occasion": "Office", "price": 899, "sizes": ["S", "M", "L", "XL"], "image": "https://placehold.co/400x500?text=White+Shirt" },
+  { "id": 2, "name": "Printed Kurta", "category": "Top", "occasion": "Ethnic", "price": 1299, "sizes": ["M", "L", "XL"], "image": "https://placehold.co/400x500?text=Kurta" },
+  { "id": 3, "name": "Graphic T-Shirt", "category": "Top", "occasion": "Casual", "price": 599, "sizes": ["S", "M", "L"], "image": "https://placehold.co/400x500?text=Graphic+Tee" },
+  { "id": 4, "name": "Slim Fit Jeans", "category": "Bottom", "occasion": "Casual", "price": 1499, "sizes": ["S", "M", "L", "XL"], "image": "https://placehold.co/400x500?text=Jeans" },
+  { "id": 5, "name": "Formal Trousers", "category": "Bottom", "occasion": "Office", "price": 1199, "sizes": ["M", "L", "XL"], "image": "https://placehold.co/400x500?text=Trousers" },
+  { "id": 6, "name": "Party Sequin Skirt", "category": "Bottom", "occasion": "Party", "price": 1799, "sizes": ["S", "M"], "image": "https://placehold.co/400x500?text=Sequin+Skirt" },
+  { "id": 7, "name": "White Sneakers", "category": "Footwear", "occasion": "Casual", "price": 2199, "sizes": ["6", "7", "8", "9"], "image": "https://placehold.co/400x500?text=Sneakers" },
+  { "id": 8, "name": "Gold Jhumkas", "category": "Accessory", "occasion": "Ethnic", "price": 499, "sizes": ["Free"], "image": "https://placehold.co/400x500?text=Jhumkas" }
+]
