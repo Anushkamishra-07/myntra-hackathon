@@ -93,7 +93,7 @@ export default function Home() {
                   {p.sizes.map((s) => <option key={s}>{s}</option>)}
                 </select>
               )}
-              <button className="w-full rounded bg-pink-600 p-2 font-semibold text-white" onClick={() => addToCart(p)}>
+              <button className="w-full rounded border border-pink-600 bg-white p-2 font-semibold text-pink-600 hover:bg-pink-600 hover:text-white" onClick={() => addToCart(p)}>
                 Add to cart
               </button>
             </div>
