@@ -21,6 +21,11 @@ type SavedOutfit = {
   totalPrice: number;
   createdAt: string;
 };
+type CartItem = {
+  productId: number;
+  size: string;
+  quantity: number;
+};
 
 const products = productsData as Product[];
 
@@ -85,6 +90,7 @@ export default function OutfitBuilder() {
   const [footwear, setFootwear] = useState("");
   const [selectedAccessories, setSelectedAccessories] = useState<number[]>([]);
   const [savedOutfits, setSavedOutfits] = useState<SavedOutfit[]>([]);
+  const [selectedSizes, setSelectedSizes] = useState<Record<number, string>>({});
   const [message, setMessage] = useState("");
 
   const tops = products.filter(p => p.category === "Top");
@@ -185,6 +191,51 @@ export default function OutfitBuilder() {
     localStorage.setItem("savedOutfits", JSON.stringify(updated));
     setMessage("Your outfit has been saved successfully!");
   }
+  function addCompleteLookToCart() {
+  if (!ready) {
+    setMessage("Select at least one top, one bottom and footwear first!");
+    return;
+  }
+
+  const missingSize = selectedProducts.find(p => !selectedSizes[p.id]);
+
+  if (missingSize) {
+    setMessage(`Please select a size for ${missingSize.name}.`);
+    return;
+  }
+
+  let existingCart: CartItem[] = [];
+
+  try {
+    const storedCart = localStorage.getItem("cart");
+    existingCart = storedCart ? JSON.parse(storedCart) : [];
+    if (!Array.isArray(existingCart)) existingCart = [];
+  } catch {
+    existingCart = [];
+  }
+
+  const updatedCart = [...existingCart];
+
+  selectedProducts.forEach(p => {
+    const size = selectedSizes[p.id];
+    const existingItem = updatedCart.find(
+      item => item.productId === p.id && item.size === size
+    );
+
+    if (existingItem) {
+      existingItem.quantity += 1;
+    } else {
+      updatedCart.push({
+        productId: p.id,
+        size,
+        quantity: 1
+      });
+    }
+  });
+
+  localStorage.setItem("cart", JSON.stringify(updatedCart));
+  setMessage("Your complete look has been added to your cart!");
+}
 
   async function copyShareLink() {
     if (!ready) {
@@ -423,6 +474,21 @@ export default function OutfitBuilder() {
             />
             <div className="p-3">
               <h3 className="text-sm font-bold text-[#593d49]">{p.name}</h3>
+                   <label className="mt-2 block text-xs font-semibold text-[#987782]">
+  Select size
+  <select
+    value={selectedSizes[p.id] || ""}
+    onChange={(e) =>
+      setSelectedSizes(prev => ({ ...prev, [p.id]: e.target.value }))
+    }
+    className="mt-1 w-full rounded-lg border border-[#ead1d8] bg-white px-3 py-2 text-sm text-[#593d49]"
+  >
+    <option value="">Choose size</option>
+    {p.sizes.map(size => (
+      <option key={size} value={size}>{size}</option>
+    ))}
+  </select>
+</label>
               <p className="mt-1 font-semibold text-[#b16d82]">₹{p.price}</p>
               <button
                 onClick={() => removeItem(p.id)}
@@ -458,6 +524,13 @@ export default function OutfitBuilder() {
           className="rounded-full bg-[#b9798b] px-7 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#a46679] disabled:cursor-not-allowed disabled:opacity-40"
         >
           ♡ Save My Look
+        </button>
+        <button
+         onClick={addCompleteLookToCart}
+         disabled={!ready}
+         className="rounded-full bg-[#593d49] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#765260] disabled:cursor-not-allowed disabled:opacity-50"
+        >
+         Add Complete Look to Cart
         </button>
 
         <button
