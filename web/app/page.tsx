@@ -96,8 +96,6 @@ export default function Home() {
 
   return (
     <main className="mx-auto max-w-6xl p-4">
-      
-
       <div className="mb-3 flex flex-wrap items-center gap-4">
         <div className="flex w-full items-center gap-2 rounded-full border border-gray-300 bg-white px-4 py-1 sm:w-72">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
