@@ -60,6 +60,12 @@ export default function Home() {
       .finally(() => setLoading(false));
   }, []);
 
+  useEffect(() => {
+    if (!message) return;
+    const timer = setTimeout(() => setMessage(""), 2500);
+    return () => clearTimeout(timer);
+  }, [message]);
+
   const allSizes = Array.from(new Set(products.flatMap((p) => p.sizes)));
 
   const filtered = products.filter(
