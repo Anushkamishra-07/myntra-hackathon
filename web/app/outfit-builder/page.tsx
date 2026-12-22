@@ -53,7 +53,7 @@ function ProductCard({
         <img
           src={product.image}
           alt={product.name}
-          className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+          className="h-full w-full object-contain transition duration-300 group-hover:scale-105"
         />
         {selected && (
           <span className="absolute right-3 top-3 rounded-full bg-[#9f2448] px-3 py-1 text-xs font-bold text-white">
@@ -470,7 +470,7 @@ export default function OutfitBuilder() {
             <img
               src={p.image}
               alt={p.name}
-              className="h-40 w-full bg-[#f6eeee] object-cover sm:h-48"
+              className="h-40 w-full bg-[#f6eeee] object-contain sm:h-48"
             />
             <div className="p-3">
               <h3 className="text-sm font-bold text-[#593d49]">{p.name}</h3>
@@ -599,7 +599,7 @@ export default function OutfitBuilder() {
                   key={p.id}
                   src={p.image}
                   alt={p.name}
-                  className="h-28 w-full rounded-xl object-cover sm:h-36"
+                  className="h-28 w-full rounded-xl object-contain sm:h-36"
                 />
               ))}
             </div>
