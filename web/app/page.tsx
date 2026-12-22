@@ -1,7 +1,6 @@
 "use client";
 
-import { useState } from "react";
-import products from "../data/products.json";
+import { useEffect, useState } from "react";
 
 type Product = {
   id: number;
@@ -15,13 +14,13 @@ type Product = {
 
 type CartItem = { productId: number; size: string; quantity: number };
 
-const allProducts = products as Product[];
 const categories = ["Top", "Bottom", "Footwear", "Accessory"];
 const occasions = ["Casual", "Ethnic", "Party", "Office"];
-const allSizes = Array.from(new Set(allProducts.flatMap((p) => p.sizes)));
 const box = "rounded border p-2 bg-background";
 
 export default function Home() {
+  const [products, setProducts] = useState<Product[]>([]);
+  const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
   const [occasion, setOccasion] = useState("All");
@@ -30,7 +29,17 @@ export default function Home() {
   const [picked, setPicked] = useState<Record<number, string>>({});
   const [message, setMessage] = useState("");
 
-  const filtered = allProducts.filter(
+  useEffect(() => {
+    fetch("/api/products")
+      .then((res) => res.json())
+      .then((data: Product[]) => setProducts(data))
+      .catch(() => setMessage("Could not load products"))
+      .finally(() => setLoading(false));
+  }, []);
+
+  const allSizes = Array.from(new Set(products.flatMap((p) => p.sizes)));
+
+  const filtered = products.filter(
     (p) =>
       p.name.toLowerCase().includes(search.toLowerCase()) &&
       (category === "All" || p.category === category) &&
@@ -77,11 +86,12 @@ export default function Home() {
         </label>
       </div>
 
-      {filtered.length === 0 && <p>No products match your filters.</p>}
+      {loading && <p>Loading products...</p>}
+      {!loading && filtered.length === 0 && <p>No products match your filters.</p>}
 
       <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
         {filtered.map((p) => (
-          <div key={p.id} className="overflow-hidden rounded-lg border">
+          <div key={p.id} className="overflow-hidden rounded-lg border bg-white">
             <img src={p.image} alt={p.name} className="w-full" />
             <div className="space-y-2 p-3">
               <h2 className="font-semibold">{p.name}</h2>
