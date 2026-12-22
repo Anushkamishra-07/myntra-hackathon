@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
+import { Assistant } from "next/font/google";
 import Link from "next/link";
 import "./globals.css";
 
+const font = Assistant({ subsets: ["latin"] });
+
 export const metadata: Metadata = {
-  title: "Outfit Store",
+  title: "MYNTRA:StyleFit",
   description: "Smart outfit builder and size-confidence storefront",
 };
 
@@ -19,10 +22,10 @@ const links = [
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body>
-        <nav className="border-b">
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-4 p-4">
-            <span className="mr-auto text-xl font-bold text-pink-600">Pixel & Pattern</span>
+      <body className={font.className}>
+        <nav className="bg-white shadow-sm">
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-5 p-4 font-semibold">
+                        <span className="transition hover:-translate-y-1 mr-auto text-2xl font-extrabold text-pink-600">StyleStore <span className="text-sm text-gray-500">for Myntra</span></span>
             {links.map((l) => (
               <Link key={l.href} href={l.href} className="hover:text-pink-600">
                 {l.label}
